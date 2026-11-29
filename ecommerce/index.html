@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Email and SMS marketing for online stores | Brevo</title>
+<meta name="description" content="Connect your store, switch on ready-made cart and post-purchase flows, and pay for the emails you send, not the contacts you keep. Free plan, no credit card.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#C0FFA5">
+<link rel="preload" href="../assets/fonts/TomatoGrotesk-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Tomato Grotesk";font-weight:500;font-display:swap;src:url(../assets/fonts/TomatoGrotesk-Medium.woff2) format("woff2")}
+@font-face{font-family:"Tomato Grotesk";font-weight:600;font-display:swap;src:url(../assets/fonts/TomatoGrotesk-SemiBold.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url(../assets/fonts/Inter-Regular.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:500;font-display:swap;src:url(../assets/fonts/Inter-Medium.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url(../assets/fonts/Inter-SemiBold.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:700;font-display:swap;src:url(../assets/fonts/Inter-Bold.woff2) format("woff2")}
+:root{--mint:#C0FFA5;--mint-50:#E8FEDF;--forest:#004227;--green:#006A43;--logo:#0B996E;--ink:#1B1B1B;--gray:#D9D9D9;--gray-100:#F0F0F0;--muted:#5F5F5F;
+--foot:#F9FFF6;--cream:#FFFAEB;--track:#D8EFE8;--tg:"Tomato Grotesk",Inter,ui-sans-serif,system-ui,sans-serif;--in:Inter,ui-sans-serif,system-ui,sans-serif;
+--btn-shadow:rgba(27,27,27,.25) -1px -3px 7.8px 0 inset,rgba(255,255,255,.2) 1px 3px 8px 0 inset,rgba(27,27,27,.14) 0 4px 8px -2px,rgba(27,27,27,.1) 0 2px 4px -2px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;font-family:var(--in);font-size:16px;line-height:24px;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto}a{color:inherit}
+.container{max-width:1278px;margin:0 auto;padding:0 24px}
+.narrow{max-width:970px;margin:0 auto}
+h1,h2,h3{margin:0;text-wrap:balance}p{margin:0}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px;border-radius:6px}
+
+/* header: Brevo PPC landing template, logo only */
+.hd{background:var(--mint);height:88px;display:flex;align-items:center}
+.hd.dark{background:var(--forest)}
+.hd .container{display:flex;align-items:center;justify-content:space-between;width:100%}
+.hd a.logo{display:flex}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:500 20px/24px var(--in);padding:18px 16px;min-width:146px;border-radius:16px;border:2px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;box-shadow:var(--btn-shadow);transition:filter .15s,transform .15s;cursor:pointer;white-space:nowrap}
+.btn:hover{filter:brightness(1.25);transform:translateY(-1px)}
+.btn.outline{background:transparent;color:var(--ink);box-shadow:none}
+.btn.outline:hover{background:rgba(27,27,27,.06);filter:none}
+.btn.mint{background:var(--mint);border-color:var(--mint);color:var(--forest)}
+.btn.mint:hover{filter:brightness(.97)}
+.btn.outline-mint{background:transparent;border-color:var(--mint);color:var(--mint);box-shadow:rgba(27,27,27,.08) 0 1px 2px 0}
+.btn.outline-mint:hover{background:rgba(192,255,165,.1);filter:none}
+.btn.md{font-size:18px;padding:10px 16px;border-radius:12px;min-width:0}
+.btn.block{width:100%}
+.btns{display:flex;gap:16px;flex-wrap:wrap}
+
+/* hero */
+.hero{background:var(--mint);border-radius:0 0 160px 0;padding:64px 0}
+.hero.dark{background:var(--forest);color:#fff}
+.hero .grid{display:grid;grid-template-columns:minmax(0,575px) minmax(0,1fr);gap:48px;align-items:center}
+.hero .eyebrow{font:500 16px/24px var(--in);text-transform:uppercase;margin-bottom:16px}
+.hero.dark .eyebrow{color:var(--mint)}
+.hero h1{font:600 32px/40px var(--tg);margin-bottom:16px}
+.hero .sub{margin-bottom:32px}
+.hero .media{display:flex;justify-content:center}
+.hero .media img{max-height:400px;width:auto}
+.hero.dark .media img{max-height:220px}
+.trust{list-style:none;padding:0;margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px 24px;font:400 14px/20px var(--in)}
+.trust li{display:inline-flex;align-items:center;gap:8px}
+.trust img{width:20px;height:20px}
+.hero.dark .trust img{filter:brightness(0) saturate(100%) invert(91%) sepia(29%) saturate(678%) hue-rotate(43deg)}
+
+/* customer logos marquee */
+.logos{padding:40px 0 8px}
+.logos h2{font:500 16px/24px var(--tg);text-align:center;margin-bottom:24px}
+.marq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marq .track{display:flex;gap:56px;width:max-content;animation:marq 38s linear infinite;align-items:center}
+.marq img{height:56px;width:auto}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* sections and type */
+.sec{padding:72px 0}
+.sec.tight{padding:48px 0}
+.h2g{font:600 32px/40px var(--tg);color:var(--forest);text-align:center;margin-bottom:16px;padding-top:16px}
+.h2s{font:600 24px/32px var(--tg);color:var(--ink);text-align:center;margin-bottom:16px}
+.prose{max-width:922px;margin:0 auto}
+.prose p+p{margin-top:16px}
+.lead{max-width:760px;margin:0 auto;text-align:center}
+.center{text-align:center}
+.after{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:32px}
+.note{font:400 14px/20px var(--in);color:var(--muted);text-align:center;margin-top:16px}
+
+/* calculator (Brevo saving calculator) */
+.calc{border:2px solid var(--green);border-radius:24px;padding:40px 48px;max-width:958px;margin:32px auto 8px;text-align:center}
+.calc .t{font:600 16px/24px var(--in)}
+.calc .s{margin-bottom:24px}
+.tabs{display:inline-flex;gap:4px;border:1.5px solid var(--gray-100);border-radius:200px;padding:6px;margin-bottom:28px;flex-wrap:wrap;justify-content:center}
+.tabs button{border:0;background:transparent;border-radius:48px;padding:10px 22px;font:500 16px/24px var(--in);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--mint)}
+.slider{max-width:840px;margin:0 auto}
+.slider .val{font:600 16px/24px var(--in);color:var(--green);text-align:left;margin-bottom:8px}
+.slider input{width:100%;-webkit-appearance:none;appearance:none;height:6px;border-radius:99px;background:var(--track);outline:none;margin:12px 0}
+.slider input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:1000px;background:var(--green);cursor:pointer;border:0}
+.slider input::-moz-range-thumb{width:24px;height:24px;border-radius:1000px;background:var(--green);cursor:pointer;border:0}
+.ticks{display:flex;justify-content:space-between;font:400 14px/20px var(--in);margin-top:4px}
+.res{display:flex;justify-content:center;align-items:center;gap:40px;margin:40px 0 16px;flex-wrap:wrap}
+.ri{display:flex;align-items:center;gap:12px;text-align:left}
+.ri .lg{width:48px;height:48px;display:flex;align-items:center;justify-content:center}
+.ri .lg img{width:48px;height:48px;object-fit:contain}
+.ri .lg.txt{border-radius:50%;background:var(--ink);color:#fff;font:600 22px/1 var(--tg)}
+.ri .n{font:500 16px/24px var(--in)}
+.ri .p{font:700 24px/32px var(--in);font-variant-numeric:tabular-nums}
+.ri.save{background:var(--mint);border-radius:24px;padding:24px 40px}
+.verdict{max-width:640px;margin:0 auto 24px}
+.src{font:400 12px/16px var(--in);text-align:center;color:var(--ink)}
+
+/* comparison table (Brevo pricing table) */
+.tw{max-width:984px;margin:32px auto 0;border:.5px solid var(--green);border-radius:16px;overflow:hidden}
+.tw .scroll{overflow-x:auto}
+table.cmp{width:100%;border-collapse:collapse;font:400 16px/20px var(--in)}
+.cmp th{background:var(--green);color:#fff;font:700 16px/20px var(--in);padding:16px;text-align:center}
+.cmp th:first-child{text-align:left}
+.cmp td{padding:16px;text-align:center;vertical-align:middle}
+.cmp td:first-child{text-align:left}
+.cmp td.us{background:var(--mint-50)}
+.cmp tr+tr td{border-top:1px solid #EDEDED}
+.tw .foot{font:italic 400 16px/24px var(--in);text-align:center;padding:16px;border-top:1px solid #EDEDED}
+
+/* feature split rows */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:center;padding:48px 0}
+.split.flip .media{order:2}
+.split .media{display:flex;justify-content:center}
+.split .media img{width:100%;max-width:520px;border-radius:24px}
+.split .eyebrow{font:500 16px/24px var(--in);color:var(--green);text-transform:uppercase;margin-bottom:16px}
+.split h3{font:600 24px/32px var(--tg);margin-bottom:16px}
+.split.big h3{font:600 32px/40px var(--tg);color:var(--forest);margin-bottom:8px}
+.split ul{padding-left:24px;margin:16px 0 0}
+.split li{margin:8px 0}
+.chip{display:inline-block;background:var(--mint-50);border-radius:20px;padding:2px 12px;font:500 14px/20px var(--in);margin-top:16px}
+.tlink{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font:500 16px/24px var(--in);color:var(--green);text-decoration:underline;text-underline-offset:5px}
+
+/* three icon columns (integration template) */
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;text-align:center;margin-top:40px}
+.cols img{width:64px;height:64px;margin:0 auto 16px;display:block}
+.cols h3{font:600 18px/24px var(--tg);margin-bottom:16px}
+
+/* step accordion (integration template) */
+.steps2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:center;margin-top:40px}
+.acc details{border-bottom:1px solid #8D8D8D;padding:24px 0}
+.acc summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;cursor:pointer;font:600 24px/32px var(--tg)}
+.acc summary::-webkit-details-marker{display:none}
+.acc details[open] .chev{transform:rotate(180deg)}
+.acc .chev{transition:transform .2s;flex:none}
+.acc details p{margin:12px 0 0;max-width:560px}
+.acc details .btn{margin-top:24px}
+.steps2 .media img{width:100%;border-radius:24px}
+
+/* numbered switch steps (comparison template) */
+ol.switch{max-width:922px;margin:16px auto 0;padding-left:24px}
+ol.switch li{margin:8px 0}
+
+/* awards and reviews */
+.proof{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.pbox{background:var(--cream);border-radius:40px;padding:40px;text-align:center}
+.pbox h3{font:600 24px/32px var(--tg);margin-bottom:32px}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;justify-items:center;align-items:center}
+.badges img{height:120px;width:auto}
+.revs{display:flex;flex-direction:column;gap:28px;align-items:center}
+.rev{display:grid;grid-template-columns:150px auto;gap:20px;align-items:center;text-align:left}
+.rev img{height:36px;width:auto;justify-self:end}
+.rev .c{font:400 16px/24px var(--in)}
+.stars{display:flex;gap:2px;margin-top:2px}
+
+/* plans (Brevo pricing cards) */
+.free{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center;border:2px solid var(--gray);border-radius:24px;padding:24px 32px;margin:32px 0 24px}
+.free h3{font:600 24px/32px var(--tg);margin-bottom:4px}
+.free img{max-height:96px;width:auto}
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.plan{border:2px solid var(--gray);border-radius:24px;padding:24px;display:flex;flex-direction:column;position:relative}
+.plan.hi{border-color:var(--green)}
+.plan .tag{position:absolute;top:-14px;left:24px;background:var(--green);color:#fff;border-radius:20px;padding:2px 12px;font:500 14px/20px var(--in)}
+.plan h3{font:600 24px/32px var(--tg);margin-bottom:8px}
+.plan .desc{font:400 14px/20px var(--in);min-height:60px}
+.plan .from{font:400 14px/20px var(--in);margin-top:16px;min-height:20px}
+.plan .price{font:700 32px/40px var(--in)}
+.plan .per{font:400 14px/20px var(--in)}
+.plan .btn{margin-top:16px}
+.plan hr{border:0;border-top:2px solid var(--gray);margin:24px -24px 20px}
+.plan .inc{font:600 16px/24px var(--in);margin-bottom:8px}
+.plan ul{list-style:none;padding:0;margin:0}
+.plan li{display:flex;gap:8px;align-items:flex-start;font:400 14px/20px var(--in);margin:10px 0}
+.plan li img{width:20px;height:20px;flex:none}
+
+/* FAQ */
+.faq{max-width:910px;margin:0 auto}
+.faq details{border-bottom:1px solid #8D8D8D}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:40px 0 32px;cursor:pointer;font:500 18px/24px var(--tg)}
+.faq summary::-webkit-details-marker{display:none}
+.faq details[open] .chev{transform:rotate(180deg)}
+.faq .chev{transition:transform .2s;flex:none}
+.faq details p{padding:0 0 32px;max-width:860px}
+
+/* CTA band */
+.ctaband{background:var(--mint);padding:48px 0;text-align:center}
+.ctaband h2{font:600 24px/32px var(--tg);margin-bottom:16px}
+.ctaband p{margin-bottom:32px}
+
+/* footer (Brevo footer) */
+footer.ft{background:var(--foot);padding:48px 0 32px}
+.ft .cols5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;margin:40px 0}
+.ft h4{font:500 16px/24px var(--in);text-transform:uppercase;margin:0 0 16px}
+.ft ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:16px}
+.ft a{font:400 14px/20px var(--in);text-decoration:none}
+.ft a:hover{text-decoration:underline}
+.ft .legal{border-top:1.5px solid #8D8D8D;padding-top:24px;display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;font:400 14px/20px var(--in)}
+.ft .draft{font:400 12px/16px var(--in);color:var(--muted);margin-top:16px}
+
+/* sticky mobile CTA */
+.sticky{display:none}
+
+/* online-store page: photo hero, platform tiles, 3-way table */
+.hero .media img.ph{border-radius:24px;max-height:440px}
+.pf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
+.pf a{display:flex;flex-direction:column;align-items:center;gap:8px;border:2px solid var(--gray);border-radius:24px;padding:24px 16px;text-decoration:none;color:var(--ink);transition:border-color .2s}
+.pf a:hover,.pf a:focus-visible{border-color:var(--green)}
+.pf img{height:64px;width:auto}
+.pf .nm{font:600 18px/24px var(--tg)}
+.pf .go{display:inline-flex;align-items:center;gap:6px;font:500 16px/24px var(--in);color:var(--green)}
+.pfnote{text-align:center;margin-top:24px}
+.pfnote a{color:var(--green);font-weight:500}
+table.cmp.c4 td.win{font-weight:700}
+@media(max-width:1024px){
+ .hero{border-radius:0 0 80px 0}
+ .hero .grid,.split,.steps2,.proof{grid-template-columns:1fr;gap:32px}
+ .split.flip .media{order:0}
+ .plans{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ft .cols5{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ .container{padding:0 16px}
+ .hd{height:72px}
+ .hero{padding:40px 0 48px;border-radius:0 0 56px 0}
+ .hero .media img{max-height:260px}
+ .sec{padding:48px 0}
+ .h2g{font-size:28px;line-height:36px}
+ .calc{padding:28px 16px}
+ .tabs{flex-wrap:nowrap;padding:4px}
+ .tabs button{padding:8px 12px;font-size:14px;line-height:20px;white-space:nowrap}
+ .cmp th,.cmp td{padding:10px 8px;font-size:14px;line-height:18px}
+ .res{gap:12px}
+ .ri.save{padding:16px 24px}
+ .ticks span:nth-child(even){display:none}
+ .cols{grid-template-columns:1fr;gap:32px}
+ .pf{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .pf a{padding:16px 8px}
+ .pf img{height:48px}
+ .pf .go{font-size:14px;white-space:nowrap}
+ .hero .media img.ph{max-height:300px}
+ .plans{grid-template-columns:1fr}
+ .free{grid-template-columns:1fr}
+ .free img{display:none}
+ .badges img{height:88px}
+ .rev{grid-template-columns:110px auto}
+ .ft .cols5{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .btn{font-size:18px;padding:14px 16px}
+ .sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;background:#fff;border-top:1px solid var(--gray);padding:10px 16px calc(10px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .25s}
+ .sticky.on{transform:none}
+ .sticky .btn{flex:1}
+ body{padding-bottom:80px}
+}
+@media(prefers-reduced-motion:reduce){.marq .track{animation:none}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<header class="hd"><div class="container"><a class="logo" href="https://www.brevo.com/" aria-label="Brevo home"><svg role="img" aria-label="Brevo" width="82" height="24" viewBox="0 0 90 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+					<path fill="#0B996E" d="M73.825 19.012c0-4.037 2.55-6.877 6.175-6.877 3.626 0 6.216 2.838 6.216 6.877s-2.59 6.715-6.216 6.715c-3.626 0-6.175-2.799-6.175-6.715Zm-3.785 0c0 5.957 4.144 10.155 9.96 10.155 5.816 0 10-4.198 10-10.155 0-5.957-4.143-10.314-10-10.314s-9.96 4.278-9.96 10.314ZM50.717 8.937l7.81 19.989h3.665l7.81-19.989h-3.945L60.399 24.37h-.08L54.662 8.937h-3.945Zm-15.18 9.354c.239-3.678 2.67-6.156 5.977-6.156 2.867 0 5.02 1.84 5.338 4.598h-6.614c-2.35 0-3.626.28-4.58 1.56h-.12v-.002Zm-3.784.6c0 5.957 4.183 10.274 9.96 10.274 3.904 0 7.33-1.998 8.804-5.158l-3.187-1.6c-1.115 2.08-3.267 3.319-5.618 3.319-2.83 0-5.379-2.16-5.379-4.238 0-1.08.718-1.56 1.753-1.56h12.63v-1.079c0-5.997-3.825-10.155-9.323-10.155-5.497 0-9.641 4.279-9.641 10.195M20.916 28.924h3.586V16.653c0-2.639 1.632-4.518 3.905-4.518.956 0 1.951.32 2.43.758.36-.96.917-1.918 1.753-2.878-.957-.799-2.59-1.32-4.184-1.32-4.382 0-7.49 3.279-7.49 7.956v12.274-.001Zm-17.33-13.23V5.937h5.896c1.992 0 3.307 1.16 3.307 2.919 0 1.998-1.713 3.518-5.218 4.677-2.39.759-3.466 1.399-3.865 2.16h-.12Zm0 9.794v-4.077c0-1.799 1.514-3.558 3.626-4.238 1.873-.64 3.425-1.28 4.74-1.958 1.754 1.04 2.829 2.837 2.829 4.717 0 3.198-3.028 5.556-7.132 5.556H3.586ZM0 28.926h7.968c6.057 0 10.597-3.798 10.597-8.835 0-2.759-1.393-5.237-3.864-6.836 1.275-1.28 1.873-2.76 1.873-4.559 0-3.717-2.67-6.196-6.693-6.196H0v26.426Z"></path>
+				</svg></a></div></header>
+<section class="hero" data-variants="{&quot;email&quot;: {&quot;kicker&quot;: &quot;Email marketing for ecommerce&quot;, &quot;h1&quot;: &quot;Email and SMS marketing built for online stores&quot;, &quot;sub&quot;: &quot;Connect your store, switch on ready-made abandoned cart, welcome and post-purchase flows, and pay for the emails you send. Storing contacts costs nothing extra.&quot;}, &quot;cart&quot;: {&quot;kicker&quot;: &quot;Abandoned cart emails and SMS&quot;, &quot;h1&quot;: &quot;Win back abandoned carts by email, then SMS&quot;, &quot;sub&quot;: &quot;Send a reminder when a shopper leaves items behind, follow up by SMS if they still haven&#x27;t ordered, and stop the moment they buy. Cart flows come with Standard, from $18 a month.&quot;}, &quot;sms&quot;: {&quot;kicker&quot;: &quot;SMS marketing for ecommerce&quot;, &quot;h1&quot;: &quot;Text your customers from the same account as your emails&quot;, &quot;sub&quot;: &quot;Send SMS campaigns, order updates and cart reminders next to your emails. SMS runs on pay-as-you-go credits on any plan, so you only pay for the texts you send.&quot;}}"><div class="container grid">
+<div>
+<p class="eyebrow" id="hero-kicker">Email and SMS marketing for ecommerce</p>
+<h1 id="hero-h1">Email and SMS marketing built for online stores</h1>
+<p class="sub" id="hero-sub">Connect your store, switch on ready-made abandoned cart, welcome and post-purchase flows, and pay for the emails you send. Storing contacts costs nothing extra.</p>
+<div class="btns"><a class="btn" href="https://onboarding.brevo.com/account/register" data-cta>Start free</a><a class="btn outline" href="#pricing">See what it costs</a></div>
+<ul class="trust"><li><img src="../assets/img/ic-check-thin.svg" alt="">Free plan: 300 emails a day</li><li><img src="../assets/img/ic-check-thin.svg" alt="">No credit card</li><li><img src="../assets/img/ic-check-thin.svg" alt="">Shopify, WooCommerce, PrestaShop and more</li></ul>
+</div>
+<div class="media"><img class="ph" src="../assets/img/hero-ecommerce.webp" alt="" width="520" height="400" fetchpriority="high"></div>
+</div></section>
+<section class="logos"><div class="container"><h2>Join 600,000+ customers around the world who trust Brevo</h2><div class="marq" aria-hidden="true"><div class="track"><img src="../assets/img/cl-louisvuitton.webp" alt="" width="152" height="112" loading="lazy"><img src="../assets/img/cl-ebay.webp" alt="" width="152" height="112" loading="lazy"><img src="../assets/img/cl-montblanc.webp" alt="" width="152" height="112" loading="lazy"><img src="../assets/img/cl-thekooples.webp" alt="" width="152" height="112" loading="lazy"><img src="../assets/img/cl-feuvert.webp" alt="" width="152" height="112" loading="lazy"><img src="../assets/img/cl-hm.webp" alt="" width="152" height="112" loading="lazy"><img src="../assets/img/cl-bodybuilding.webp" alt="" width="152" height="112" loading="lazy"><img src="../assets/img/cl-amnesty.webp" alt="" width="152" height="112" loading="lazy"><img src="../assets/img/cl-bloomreach.webp" alt="" width="152" height="112" loading="lazy"><img src="../assets/img/cl-louisvuitton.webp" alt="" width="152" height="112" loading="lazy"><img src="../assets/img/cl-ebay.webp" alt="" width="152" height="112" loading="lazy"><img src="../assets/img/cl-montblanc.webp" alt="" width="152" height="112" loading="lazy"><img src="../assets/img/cl-thekooples.webp" alt="" width="152" height="112" loading="lazy"><img src="../assets/img/cl-feuvert.webp" alt="" width="152" height="112" loading="lazy"><img src="../assets/img/cl-hm.webp" alt="" width="152" height="112" loading="lazy"><img src="../assets/img/cl-bodybuilding.webp" alt="" width="152" height="112" loading="lazy"><img src="../assets/img/cl-amnesty.webp" alt="" width="152" height="112" loading="lazy"><img src="../assets/img/cl-bloomreach.webp" alt="" width="152" height="112" loading="lazy"></div></div></div></section>
+<section class="sec" id="why"><div class="container"><h2 class="h2g">Why online stores choose Brevo</h2><p class="lead">Everything a store needs to sell by email and SMS, priced by what you send rather than how many contacts you keep.</p><div class="cols"><div><img src="../assets/img/ic-dollar.svg" alt=""><h3>Pay for emails, not contacts</h3><p>Plans are priced by the emails you send, and storing contacts costs nothing extra. You choose how much you send, so you control what you pay.</p></div><div><img src="../assets/img/ic-cart.svg" alt=""><h3>Ready-made store flows</h3><p>Abandoned cart, browse, welcome, first purchase and birthday flows, ready to switch on from the Standard plan.</p></div><div><img src="../assets/img/ic-setup.svg" alt=""><h3>Your store, in sync</h3><p>Customers and orders sync from Shopify, WooCommerce, PrestaShop, Magento, BigCommerce or Shopware.</p></div><div><img src="../assets/img/ic-delivery.svg" alt=""><h3>Order emails in the same account</h3><p>Send order confirmations and shipping updates by email or SMS, next to your campaigns.</p></div><div><img src="../assets/img/ic-bi.svg" alt=""><h3>See the sales you drive</h3><p>Revenue attribution and product dashboards show which emails and texts bring in orders.</p></div><div><img src="../assets/img/ic-chat.svg" alt=""><h3>Support on every plan</h3><p>Email support from day one, free plan included, in 6 languages. Phone support from Professional.</p></div></div></div></section>
+<section class="sec tight" id="pricing"><div class="container"><h2 class="h2g">Pay for what you send, not who you keep</h2><div class="prose"><p>Klaviyo and Omnisend price their plans by the size of your list, so the bill climbs as people subscribe. <b>Brevo charges for the emails you send</b>, and the free plan stores up to 100,000 contacts.</p><p>Here is what a store pays each month on each tool's first plan with automated flows, sending a weekly campaign plus one automated email per contact.</p></div><div class="tw"><div class="scroll"><table class="cmp c4"><thead><tr><th scope="col">Weekly campaign plus flows</th><th scope="col">Brevo Standard</th><th scope="col">Klaviyo Email</th><th scope="col">Omnisend Standard</th></tr></thead><tbody><tr><td>What you pay for</td><td class="us">Emails you send</td><td>Active profiles</td><td>Contacts</td></tr><tr><td>Free plan</td><td class="us">300 emails a day, up to 100,000 contacts</td><td>500 emails a month, 250 profiles</td><td>500 emails a month, 250 contacts</td></tr><tr><td>5,000 contacts</td><td class="us">$79/mo</td><td>$100/mo</td><td>$81/mo</td></tr><tr><td>10,000 contacts</td><td class="us">$97/mo</td><td>$150/mo</td><td>$132/mo</td></tr><tr><td>25,000 contacts</td><td class="us">$179/mo</td><td>$400/mo</td><td>$282/mo</td></tr><tr><td>50,000 contacts</td><td class="us">$249/mo</td><td>$720/mo</td><td>$413/mo</td></tr><tr><td>SMS</td><td class="us">Pay as you go on any plan</td><td>Add-on to your plan</td><td>Pro plan only</td></tr></tbody></table></div><p class="foot">Regular monthly list prices from brevo.com/pricing, klaviyo.com/pricing and omnisend.com/pricing, checked 29 Nov 2026. Each contact gets four campaigns and one automated email a month. Omnisend shows 3-month totals; we divide by 3. Lists under about 5,000 contacts can cost less on Omnisend.</p></div><div class="after"><a class="btn" href="https://onboarding.brevo.com/account/register" data-cta>Start free</a></div></div></section>
+<section class="sec" id="features"><div class="container"><h2 class="h2g">Everything your store runs on, in one account</h2><p class="lead">Brevo Standard covers the flows and segments stores use every week, from $18 a month.</p><div class="split">
+<div class="media"><img src="../assets/img/feat-create-automation.webp" alt="" width="520" height="390" loading="lazy"></div>
+<div><p class="eyebrow">Abandoned cart</p><h3>Recover carts by email, then SMS</h3><p>Email shoppers who leave items behind, follow up by SMS if they still haven&#x27;t ordered, and stop the flow the moment they buy.</p><ul><li>Cart and browse abandonment flows</li><li>Email and SMS steps in the same flow</li><li>A/B tests and send time optimization</li></ul><span class="chip">Standard plan, from $18 a month</span></div>
+</div><div class="split flip">
+<div class="media"><img src="../assets/img/feat-multichannel.webp" alt="" width="520" height="390" loading="lazy"></div>
+<div><p class="eyebrow">Email and SMS</p><h3>Every channel, one contact list</h3><p>Run email and SMS campaigns on any plan. SMS uses pay-as-you-go credits, so there is no plan upgrade to start texting customers.</p><ul><li>SMS campaigns, order texts and cart reminders</li><li>One list and one report for both channels</li><li>WhatsApp, popups and web push on Professional</li></ul></div>
+</div><div class="split">
+<div class="media"><img src="../assets/img/feat-360.webp" alt="" width="520" height="390" loading="lazy"></div>
+<div><p class="eyebrow">Personalization</p><h3>Send based on what people bought</h3><p>Orders, products and site activity are saved to each contact, so you can segment by purchase history and personalize every message.</p><ul><li>Segments from purchases and website events</li><li>Dynamic product content in emails</li><li>AI product recommendations on Professional</li></ul></div>
+</div><div class="split flip">
+<div class="media"><img src="../assets/img/feat-reporting.webp" alt="" width="520" height="390" loading="lazy"></div>
+<div><p class="eyebrow">Reporting</p><h3>Know which messages sell</h3><p>Revenue attribution and product dashboards show the orders each email and SMS brings in, so you know what to send more of.</p><ul><li>Revenue by campaign and flow</li><li>Product performance</li><li>Email and SMS results side by side</li></ul></div>
+</div><p class="note">Cart flows and A/B tests need Standard. WhatsApp, popups, web push and AI product recommendations need Professional.</p></div></section>
+<section class="sec tight" id="platforms"><div class="container"><h2 class="h2s">Connects to the platform you sell on</h2><p class="lead">Install Brevo's official app, plugin or module and your customers and orders start syncing.</p><div class="pf"><a href="https://www.brevo.com/integrations/shopify/" data-cta target="_blank" rel="noopener"><img src="../assets/img/pf-shopify.svg" alt="" width="87" height="64" loading="lazy"><span class="nm">Shopify</span><span class="go">How it connects <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a href="../woocommerce/" data-cta><img src="../assets/img/pf-woocommerce.svg" alt="" width="87" height="64" loading="lazy"><span class="nm">WooCommerce</span><span class="go">How it connects <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a href="../prestashop/" data-cta><img src="../assets/img/pf-prestashop.svg" alt="" width="87" height="64" loading="lazy"><span class="nm">PrestaShop</span><span class="go">How it connects <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a href="https://www.brevo.com/integrations/magento/" data-cta target="_blank" rel="noopener"><img src="../assets/img/pf-magento.svg" alt="" width="87" height="64" loading="lazy"><span class="nm">Magento</span><span class="go">How it connects <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a href="https://www.brevo.com/integrations/bigcommerce/" data-cta target="_blank" rel="noopener"><img src="../assets/img/pf-bigcommerce.svg" alt="" width="87" height="64" loading="lazy"><span class="nm">BigCommerce</span><span class="go">How it connects <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a href="https://www.brevo.com/integrations/shopware/" data-cta target="_blank" rel="noopener"><img src="../assets/img/pf-shopware.svg" alt="" width="87" height="64" loading="lazy"><span class="nm">Shopware</span><span class="go">How it connects <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div><p class="pfnote">Brevo also connects with 150+ other tools, including Stripe, WordPress and Zapier. <a href="https://www.brevo.com/integrations/" data-cta>See all integrations</a></p></div></section>
+<section class="sec tight"><div class="container"><div class="proof"><div class="pbox"><h3>Awarded for excellence</h3><div class="badges"><img src="../assets/img/award-g2-personalization.svg" alt="" loading="lazy"><img src="../assets/img/award-capterra.webp" alt="" loading="lazy"><img src="../assets/img/award-g2-transactional.svg" alt="" loading="lazy"><img src="../assets/img/award-g2-emailmarketing.svg" alt="" loading="lazy"><img src="../assets/img/award-g2-usability.svg" alt="" loading="lazy"><img src="../assets/img/award-softwareadvice.webp" alt="" loading="lazy"></div></div>
+<div class="pbox"><h3>Loved by users everywhere</h3><div class="revs"><div class="rev"><img src="../assets/img/rev-g2.svg" alt="G2" loading="lazy"><div><p class="c">2,500+ reviews</p><div class="stars"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="#1B1B1B"/></svg><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="#1B1B1B"/></svg><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="#1B1B1B"/></svg><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="#1B1B1B"/></svg><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="hs"><stop offset="50%" stop-color="#1B1B1B"/><stop offset="50%" stop-color="#fff"/></linearGradient></defs><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="url(#hs)" stroke="#1B1B1B" stroke-width="1.2"/></svg></div></div></div><div class="rev"><img src="../assets/img/rev-capterra.svg" alt="Capterra" loading="lazy"><div><p class="c">3,300+ reviews</p><div class="stars"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="#1B1B1B"/></svg><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="#1B1B1B"/></svg><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="#1B1B1B"/></svg><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="#1B1B1B"/></svg><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="hs"><stop offset="50%" stop-color="#1B1B1B"/><stop offset="50%" stop-color="#fff"/></linearGradient></defs><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="url(#hs)" stroke="#1B1B1B" stroke-width="1.2"/></svg></div></div></div><div class="rev"><img src="../assets/img/rev-gartner.svg" alt="Gartner" loading="lazy"><div><p class="c">150+ reviews</p><div class="stars"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="#1B1B1B"/></svg><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="#1B1B1B"/></svg><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="#1B1B1B"/></svg><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="#1B1B1B"/></svg><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="hs"><stop offset="50%" stop-color="#1B1B1B"/><stop offset="50%" stop-color="#fff"/></linearGradient></defs><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="url(#hs)" stroke="#1B1B1B" stroke-width="1.2"/></svg></div></div></div></div></div></div></div></section>
+<section class="sec" id="plans"><div class="container"><h2 class="h2g">A plan for every stage of your store</h2><div class="free"><div><h3>Free forever, no credit card needed</h3><p>Best for individuals and solopreneurs building an online presence. Send up to 300 emails a day.</p><div style="margin-top:16px"><a class="btn md" href="https://onboarding.brevo.com/account/register" data-cta>Sign up free</a></div></div>
+<img src="../assets/img/free-block.svg" alt="" width="360" height="96" loading="lazy"></div>
+<div class="plans"><div class="plan"><h3>Starter</h3><p class="desc">Best for single users starting with email and multi-channel marketing.</p>
+<p class="from">Starting from</p><p class="price">$9</p><p class="per">per month</p>
+<a class="btn md block" href="https://onboarding.brevo.com/account/register" data-cta>Sign up</a><hr><p class="inc">Features included:</p><ul><li><img src="../assets/img/ic-check-thin.svg" alt="">From 5,000 emails per month</li><li><img src="../assets/img/ic-check-thin.svg" alt="">Email and SMS campaigns</li><li><img src="../assets/img/ic-check-thin.svg" alt="">Drag and drop editor and templates</li><li><img src="../assets/img/ic-check-thin.svg" alt="">Advanced segmentation</li><li><img src="../assets/img/ic-check-thin.svg" alt="">Signup forms</li></ul></div><div class="plan hi"><span class="tag">Most popular</span><h3>Standard</h3><p class="desc">Best for small businesses ready to automate and test campaigns.</p>
+<p class="from">Starting from</p><p class="price">$18</p><p class="per">per month</p>
+<a class="btn md block" href="https://onboarding.brevo.com/account/register" data-cta>Sign up</a><hr><p class="inc">Features included:</p><ul><li><img src="../assets/img/ic-check-thin.svg" alt="">Marketing automation: cart, welcome, post-purchase</li><li><img src="../assets/img/ic-check-thin.svg" alt="">A/B testing</li><li><img src="../assets/img/ic-check-thin.svg" alt="">AI send time optimization</li><li><img src="../assets/img/ic-check-thin.svg" alt="">Web and event tracking</li><li><img src="../assets/img/ic-check-thin.svg" alt="">No Brevo logo</li></ul></div><div class="plan"><h3>Professional</h3><p class="desc">Best for teams leveraging data and AI to drive growth across channels.</p>
+<p class="from">Starting from</p><p class="price">$499</p><p class="per">per month</p>
+<a class="btn md block" href="https://onboarding.brevo.com/account/register" data-cta>Sign up</a><hr><p class="inc">Features included:</p><ul><li><img src="../assets/img/ic-check-thin.svg" alt="">From 150,000 emails per month</li><li><img src="../assets/img/ic-check-thin.svg" alt="">WhatsApp, popups, mobile and web push</li><li><img src="../assets/img/ic-check-thin.svg" alt="">AI product recommendations, back-in-stock alerts and coupons</li><li><img src="../assets/img/ic-check-thin.svg" alt="">Contact scoring</li><li><img src="../assets/img/ic-check-thin.svg" alt="">Phone support</li></ul></div><div class="plan"><h3>Enterprise</h3><p class="desc">Best for companies with 1M+ contacts needing custom solutions and full data control.</p>
+<p class="from"></p><p class="price">Custom price</p><p class="per"></p>
+<a class="btn md block" href="https://www.brevo.com/contact/">Talk to sales</a><hr><p class="inc">Features included:</p><ul><li><img src="../assets/img/ic-check-thin.svg" alt="">Multi-account management</li><li><img src="../assets/img/ic-check-thin.svg" alt="">Custom objects and data integrations</li><li><img src="../assets/img/ic-check-thin.svg" alt="">Custom loyalty engine</li><li><img src="../assets/img/ic-check-thin.svg" alt="">Dedicated IP</li><li><img src="../assets/img/ic-check-thin.svg" alt="">SSO and SAML</li></ul></div></div><p class="note">Regular monthly prices in USD from brevo.com/pricing, checked 29 Nov 2026. Starter and Standard rise with monthly email volume. SMS is billed as pay-as-you-go credits on any plan.</p></div></section>
+<section class="sec" id="faq"><div class="container"><h2 class="h2s">Questions stores ask before they start</h2><div class="faq"><details><summary>What makes Brevo different from other ecommerce email tools?<svg class="chev" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20C12 13.4326 6.63398 8.12041 0 8.12041M12 19.8796C12 13.3122 17.366 8 24 8" stroke="#1B1B1B" stroke-width="1.65"/></svg></summary><p>Three things. You pay for the emails you send, not the size of your list. Email and SMS run from one account on any plan. And support is included on every plan, free plan included, in 6 languages.</p></details><details><summary>Which store platforms does Brevo work with?<svg class="chev" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20C12 13.4326 6.63398 8.12041 0 8.12041M12 19.8796C12 13.3122 17.366 8 24 8" stroke="#1B1B1B" stroke-width="1.65"/></svg></summary><p>Shopify, WooCommerce, PrestaShop, Magento, BigCommerce and Shopware, plus 150+ other tools such as Stripe, WordPress and Zapier.</p></details><details><summary>Can I recover abandoned carts?<svg class="chev" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20C12 13.4326 6.63398 8.12041 0 8.12041M12 19.8796C12 13.3122 17.366 8 24 8" stroke="#1B1B1B" stroke-width="1.65"/></svg></summary><p>Yes. Pre-built abandoned cart flows come with the Standard plan, from $18 a month. Send an email, then an SMS, and the flow stops as soon as the order comes in.</p></details><details><summary>How does SMS pricing work?<svg class="chev" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20C12 13.4326 6.63398 8.12041 0 8.12041M12 19.8796C12 13.3122 17.366 8 24 8" stroke="#1B1B1B" stroke-width="1.65"/></svg></summary><p>SMS is billed as pay-as-you-go credits on any plan, so you only pay for the texts you send. You don't need a bigger plan to start texting customers.</p></details><details><summary>Is there a free plan?<svg class="chev" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20C12 13.4326 6.63398 8.12041 0 8.12041M12 19.8796C12 13.3122 17.366 8 24 8" stroke="#1B1B1B" stroke-width="1.65"/></svg></summary><p>Yes. Send up to 300 emails a day and store up to 100,000 contacts, with no credit card. Upgrade when you need automated flows or more volume.</p></details><details><summary>Can I send order confirmations through Brevo?<svg class="chev" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20C12 13.4326 6.63398 8.12041 0 8.12041M12 19.8796C12 13.3122 17.366 8 24 8" stroke="#1B1B1B" stroke-width="1.65"/></svg></summary><p>Yes. Send order, shipping and account emails through Brevo's transactional email and SMS, and track delivery, opens and clicks next to your campaigns.</p></details><details><summary>Is Brevo cheaper than Klaviyo or Omnisend?<svg class="chev" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20C12 13.4326 6.63398 8.12041 0 8.12041M12 19.8796C12 13.3122 17.366 8 24 8" stroke="#1B1B1B" stroke-width="1.65"/></svg></summary><p>For most stores, yes. With a weekly campaign plus flows, Brevo Standard is $97 a month at 10,000 contacts, where Klaviyo's Email plan is $150 and Omnisend Standard is $132. Lists under about 5,000 contacts can cost less on Omnisend.</p></details></div></div></section>
+<section class="ctaband"><div class="container"><h2>Grow your store, not your bill</h2><p>Start on the free plan, connect your store and switch on your first flow.</p><a class="btn" href="https://onboarding.brevo.com/account/register" data-cta>Try for free</a></div></section>
+<footer class="ft"><div class="container"><svg role="img" aria-label="Brevo" width="109" height="32" viewBox="0 0 90 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+					<path fill="#0B996E" d="M73.825 19.012c0-4.037 2.55-6.877 6.175-6.877 3.626 0 6.216 2.838 6.216 6.877s-2.59 6.715-6.216 6.715c-3.626 0-6.175-2.799-6.175-6.715Zm-3.785 0c0 5.957 4.144 10.155 9.96 10.155 5.816 0 10-4.198 10-10.155 0-5.957-4.143-10.314-10-10.314s-9.96 4.278-9.96 10.314ZM50.717 8.937l7.81 19.989h3.665l7.81-19.989h-3.945L60.399 24.37h-.08L54.662 8.937h-3.945Zm-15.18 9.354c.239-3.678 2.67-6.156 5.977-6.156 2.867 0 5.02 1.84 5.338 4.598h-6.614c-2.35 0-3.626.28-4.58 1.56h-.12v-.002Zm-3.784.6c0 5.957 4.183 10.274 9.96 10.274 3.904 0 7.33-1.998 8.804-5.158l-3.187-1.6c-1.115 2.08-3.267 3.319-5.618 3.319-2.83 0-5.379-2.16-5.379-4.238 0-1.08.718-1.56 1.753-1.56h12.63v-1.079c0-5.997-3.825-10.155-9.323-10.155-5.497 0-9.641 4.279-9.641 10.195M20.916 28.924h3.586V16.653c0-2.639 1.632-4.518 3.905-4.518.956 0 1.951.32 2.43.758.36-.96.917-1.918 1.753-2.878-.957-.799-2.59-1.32-4.184-1.32-4.382 0-7.49 3.279-7.49 7.956v12.274-.001Zm-17.33-13.23V5.937h5.896c1.992 0 3.307 1.16 3.307 2.919 0 1.998-1.713 3.518-5.218 4.677-2.39.759-3.466 1.399-3.865 2.16h-.12Zm0 9.794v-4.077c0-1.799 1.514-3.558 3.626-4.238 1.873-.64 3.425-1.28 4.74-1.958 1.754 1.04 2.829 2.837 2.829 4.717 0 3.198-3.028 5.556-7.132 5.556H3.586ZM0 28.926h7.968c6.057 0 10.597-3.798 10.597-8.835 0-2.759-1.393-5.237-3.864-6.836 1.275-1.28 1.873-2.76 1.873-4.559 0-3.717-2.67-6.196-6.693-6.196H0v26.426Z"></path>
+				</svg>
+<div class="cols5"><div><h4>Product</h4><ul><li><a href="https://www.brevo.com/features/email-marketing/">Email marketing</a></li><li><a href="https://www.brevo.com/products/transactional-email/">Transactional email</a></li><li><a href="https://www.brevo.com/features/">All features</a></li><li><a href="https://www.brevo.com/pricing/">Pricing</a></li><li><a href="https://www.brevo.com/plugins/">Integrations</a></li><li><a href="https://www.brevo.com/features/data-security/">Security</a></li></ul></div><div><h4>Compare</h4><ul><li><a href="https://www.brevo.com/klaviyo/">Brevo vs Klaviyo</a></li><li><a href="https://www.brevo.com/omnisend/">Brevo vs Omnisend</a></li><li><a href="https://www.brevo.com/mailchimp/">Brevo vs Mailchimp</a></li><li><a href="https://www.brevo.com/reviews/">Brevo reviews</a></li></ul></div><div><h4>Resources</h4><ul><li><a href="https://help.brevo.com/hc/en-us">Help center</a></li><li><a href="https://status.brevo.com/">Platform status</a></li><li><a href="https://www.brevo.com/blog/">Blog</a></li><li><a href="https://www.brevo.com/features/email-templates/">Email templates</a></li><li><a href="https://developers.brevo.com/">Developers</a></li></ul></div><div><h4>Partners</h4><ul><li><a href="https://www.brevo.com/partners/">All partner programs</a></li><li><a href="https://www.brevo.com/experts/">Agency partners</a></li><li><a href="https://www.brevo.com/expert-directory/">Find an expert</a></li></ul></div><div><h4>Company</h4><ul><li><a href="https://www.brevo.com/company/about/">About us</a></li><li><a href="https://www.brevo.com/contact/">Contact us</a></li><li><a href="https://www.brevo.com/careers/">Careers</a></li><li><a href="https://www.brevo.com/company/gdpr/">GDPR</a></li></ul></div></div>
+<div class="legal"><a href="https://www.brevo.com/legal/antispampolicy/">Acceptable Use Policy</a><a href="https://www.brevo.com/legal/privacypolicy/">Privacy</a><a href="https://www.brevo.com/legal/termsofuse/">Terms of service</a><a href="https://www.brevo.com/legal-notice/">Legal notice</a><span>© Brevo 2026. All rights reserved</span></div>
+<p class="draft">Prices in USD are regular monthly list prices before promotions, checked on 29 Nov 2026 at <a href="https://www.brevo.com/pricing/">brevo.com/pricing</a>, <a href="https://www.klaviyo.com/pricing">klaviyo.com/pricing</a>, <a href="https://www.omnisend.com/pricing/">omnisend.com/pricing</a>. Brevo Standard is priced by monthly email volume; the calculator counts contacts × (campaigns + 1), the extra email covering automated flows. Omnisend's page shows 3-month totals; monthly figures here divide them by 3. Draft landing page prepared for Brevo&#x27;s ecommerce search campaigns. Not indexed.</p>
+</div></footer>
+<div class="sticky" id="sticky"><a class="btn" href="https://onboarding.brevo.com/account/register" data-cta>Start free</a></div>
+<script>
+(function(){
+  var keep=/^(utm_|gclid$|gbraid$|wbraid$|gad_|km_|msclkid$|fbclid$)/;
+  var q=new URLSearchParams(location.search), pass=[];
+  q.forEach(function(v,k){ if(keep.test(k)) pass.push([k,v]); });
+  if(pass.length){
+    document.querySelectorAll('a[data-cta]').forEach(function(a){
+      try{ var u=new URL(a.href); pass.forEach(function(p){ if(!u.searchParams.has(p[0])) u.searchParams.set(p[0],p[1]); }); a.href=u.toString(); }catch(e){}
+    });
+  }
+  var hero=document.querySelector('.hero[data-variants]'), ang=q.get('angle');
+  if(hero && ang){
+    try{ var vv=JSON.parse(hero.getAttribute('data-variants'))[ang];
+      if(vv){ ['kicker','h1','sub'].forEach(function(k){ var el=document.getElementById('hero-'+k); if(el && vv[k]) el.textContent=vv[k]; }); }
+    }catch(e){}
+  }
+  var st=document.getElementById('sticky'), hc=document.querySelector('.hero .btns');
+  if(st && hc && 'IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ es.forEach(function(e){ st.classList.toggle('on', !e.isIntersecting && e.boundingClientRect.top<0); }); }).observe(hc);
+  }
+  var box=document.querySelector('[data-calc]'); if(!box) return;
+  var d=JSON.parse(box.getAttribute('data-calc'));
+  var r=document.getElementById('contacts'), out=document.getElementById('contacts-out');
+  var camp=4;
+  function first(t,n){ for(var i=0;i<t.length;i++){ if(t[i][0]>=n) return t[i][1]; } return null; }
+  function money(n){ return '$'+Math.round(n).toLocaleString('en-US'); }
+  function upd(){
+    var n=d.steps[+r.value];
+    var us=first(d.brevo, n*(camp+1));
+    var them = d.comp==='klaviyo' ? first(d.klaviyo,n) : Math.round(first(d.omni,n)/3);
+    out.textContent=n.toLocaleString('en-US');
+    r.setAttribute('aria-valuetext', n.toLocaleString('en-US'));
+    document.getElementById('c-us').textContent=money(us);
+    document.getElementById('c-them').textContent=money(them);
+    document.getElementById('c-save').textContent=money(Math.max(them-us,0));
+    var v=document.getElementById('verdict');
+    if(them-us>=3){ v.innerHTML=d.txt.win.replace('{m}',money(them-us)).replace('{y}',money((them-us)*12)); }
+    else if(us-them>=3){ v.innerHTML=d.txt.lose; }
+    else { v.innerHTML=d.txt.tie; }
+  }
+  r.addEventListener('input',upd);
+  box.querySelectorAll('.tabs button').forEach(function(b){
+    b.addEventListener('click',function(){
+      camp=+b.getAttribute('data-c');
+      box.querySelectorAll('.tabs button').forEach(function(x){ x.setAttribute('aria-pressed', x===b?'true':'false'); });
+      upd();
+    });
+  });
+})();
+</script>
+</body>
+</html>

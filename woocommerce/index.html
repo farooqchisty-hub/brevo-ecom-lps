@@ -210,6 +210,17 @@ footer.ft{background:var(--foot);padding:48px 0 32px}
 /* sticky mobile CTA */
 .sticky{display:none}
 
+/* online-store page: photo hero, platform tiles, 3-way table */
+.hero .media img.ph{border-radius:24px;max-height:440px}
+.pf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
+.pf a{display:flex;flex-direction:column;align-items:center;gap:8px;border:2px solid var(--gray);border-radius:24px;padding:24px 16px;text-decoration:none;color:var(--ink);transition:border-color .2s}
+.pf a:hover,.pf a:focus-visible{border-color:var(--green)}
+.pf img{height:64px;width:auto}
+.pf .nm{font:600 18px/24px var(--tg)}
+.pf .go{display:inline-flex;align-items:center;gap:6px;font:500 16px/24px var(--in);color:var(--green)}
+.pfnote{text-align:center;margin-top:24px}
+.pfnote a{color:var(--green);font-weight:500}
+table.cmp.c4 td.win{font-weight:700}
 @media(max-width:1024px){
  .hero{border-radius:0 0 80px 0}
  .hero .grid,.split,.steps2,.proof{grid-template-columns:1fr;gap:32px}
@@ -232,6 +243,11 @@ footer.ft{background:var(--foot);padding:48px 0 32px}
  .ri.save{padding:16px 24px}
  .ticks span:nth-child(even){display:none}
  .cols{grid-template-columns:1fr;gap:32px}
+ .pf{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .pf a{padding:16px 8px}
+ .pf img{height:48px}
+ .pf .go{font-size:14px;white-space:nowrap}
+ .hero .media img.ph{max-height:300px}
  .plans{grid-template-columns:1fr}
  .free{grid-template-columns:1fr}
  .free img{display:none}
