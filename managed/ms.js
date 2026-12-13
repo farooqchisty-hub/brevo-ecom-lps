@@ -154,3 +154,32 @@
   d.querySelectorAll('[data-open]').forEach(function(b){ b.addEventListener('click',function(e){ e.preventDefault(); open(); }); });
   track('ViewContent',{offer:C.offer});
 })();
+
+/* Ad message match. An ad link carries ?ad=a1 (or utm_content=a1). The hero headline and button
+   then repeat the ad's own words, so the visitor lands on the sentence they just clicked. */
+(function(){
+  var M={
+    a1:['audit','7 in 10 carts leave without paying. See what <em>yours</em> cost you.','Find my lost sales'],
+    a2:['audit','Your store audit, in your inbox in <em>2 working days</em>. Free.','Send me mine'],
+    a3:['audit','That store scored 24 out of 100. What would <em>yours</em> score?','Audit my store'],
+    a4:['audit','5% of the emails bring 41% of the money. Are <em>yours</em> switched on?','Check my flows'],
+    a5:['audit','You pay <em>$0</em>. You keep the 3 fixes either way.','Claim my audit'],
+    s1:['scorecard','10 questions. 2 minutes. <em>1 score</em> out of 100.'],
+    s2:['scorecard','Question 1 of 10. Answer it to start your <em>score</em>.'],
+    s3:['scorecard','What <em>grade</em> do your store emails get?'],
+    s4:['scorecard','Stop guessing. Score your emails in <em>2 minutes</em>.'],
+    s5:['scorecard','Your score first. Your email <em>after</em>.'],
+    p1:['playbook','5 flows. 16 emails. <em>Copy them</em>.','Send me the playbook'],
+    p2:['playbook','The emails your store should send <em>on its own</em>. All 16, written out.','Copy the list'],
+    p3:['playbook','The 3 cart emails, drawn out. Plus <em>4 more flows</em>.','Get the blueprint'],
+    p4:['playbook','$6.77 or $13.70 per cart email? See what <em>top stores</em> send.','Close the gap'],
+    p5:['playbook','The whole plan, free. <em>Read it</em>. You owe us nothing.','Take the playbook']
+  };
+  var q=new URLSearchParams(location.search), id=(q.get('ad')||q.get('utm_content')||'').toLowerCase(), m=M[id];
+  if(!m || location.pathname.indexOf('/'+m[0]+'/')<0) return;
+  var h=document.querySelector('h1'); if(h) h.innerHTML=m[1];
+  if(m[2]) document.querySelectorAll('form.cap button[type=submit], form.optin button[type=submit]').forEach(function(b){
+    if(b.firstChild && b.firstChild.nodeType===3) b.firstChild.nodeValue=m[2]+' ';
+  });
+  if(window.msTrack) window.msTrack('AdMatch',{ad:id});
+})();
